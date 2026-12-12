@@ -8,7 +8,7 @@
   </div>
 </div>
 
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 kpis">
   <div class="col-md-4"><div class="card card-body border-start border-4 border-primary shadow-sm">
     <small class="text-muted">Ventas mayoristas este mes</small>
     <h4 class="mb-0">{{ ventas_mes|pesos }}</h4><small class="text-muted">{{ compras_mes }} ventas</small>
@@ -25,16 +25,16 @@
 
 <div class="row g-3">
   <div class="col-lg-8">
-    <form method="get" class="d-flex gap-2 mb-2">
+    <form method="get" class="d-flex gap-2 mb-2 flex-nowrap">
       <input name="q" value="{{ texto }}" class="form-control" placeholder="Buscar por nombre, documento, teléfono o ciudad">
       <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
     </form>
-    <table class="table table-hover align-middle">
+    <table class="table table-hover align-middle tarjetas-compactas" id="lista-mayoristas">
       <thead class="table-light"><tr><th>Cliente</th><th>Ciudad</th><th class="text-end">Compras</th><th class="text-end">Total comprado</th><th>Última compra</th></tr></thead>
       <tbody>
         {% for c in clientes %}
         {% set e = estadisticas.get(c.id, {'total': 0, 'compras': 0, 'ultima': none}) %}
-        <tr onclick="location.href='{{ url_for('mayoristas.cliente', id=c.id) }}'" style="cursor:pointer" class="{{ 'text-muted' if not c.activo }}">
+        <tr onclick="location.href='{{ url_for('mayoristas.cliente', id=c.id) }}'" style="cursor:pointer" class="{{ 'text-muted' if not c.activo }} {{ 'fila-extra' if loop.index > 30 }}">
           <td>{{ c.nombre }}{% if c.documento %}<br><small class="text-muted">{{ c.documento }}</small>{% endif %}</td>
           <td>{{ c.ciudad or '—' }}</td>
           <td class="text-end">{{ e.compras }}</td>
@@ -46,6 +46,9 @@
         {% endfor %}
       </tbody>
     </table>
+    {% if clientes|length > 30 %}
+  <button type="button" class="btn btn-outline-secondary w-100 mt-2 ver-mas" data-ver-mas="#lista-mayoristas">Ver {{ clientes|length - 30 }} clientes más</button>
+  {% endif %}
   </div>
   <div class="col-lg-4">
     <form method="post" action="{{ url_for('mayoristas.guardar_umbral') }}" class="card card-body shadow-sm mb-3">
