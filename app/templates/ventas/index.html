@@ -36,7 +36,7 @@
 </p>
 
 {# ---------- Tarjetas ---------- #}
-<div class="row g-3 mb-3">
+<div class="row g-3 mb-3 kpis">
   {% set tarjetas = [
       ('Ventas netas', actual.neto, 'pesos', cambios.neto, 'neto', 'Promedio ' ~ (r.promedio_diario|pesos) ~ ' por día'),
       ('Ventas realizadas', actual.numero, 'numero', cambios.numero, 'numero', (("{:,}".format(actual.prendas)|replace(',', '.')) ~ ' prendas vendidas')),

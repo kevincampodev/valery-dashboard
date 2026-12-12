@@ -8,14 +8,14 @@
   <input name="ref" value="{{ texto }}" class="form-control" placeholder="Buscar referencia">
   <button class="btn btn-outline-primary"><i class="bi bi-search"></i></button>
 </form>
-<table class="table table-hover align-middle">
+<table class="table table-hover align-middle tarjetas-compactas" id="lista-precios">
   <thead class="table-light">
     <tr><th>Referencia</th><th class="text-end">Último precio</th><th>Fecha · cliente</th><th class="text-end">Promedio</th>
         <th class="text-end">Mínimo</th><th class="text-end">Máximo</th><th class="text-end">Unidades</th></tr>
   </thead>
   <tbody>
     {% for ref, p in precios.items() %}
-    <tr class="{{ 'table-warning' if p.maximo > p.minimo * 1.15 }}">
+    <tr class="{{ 'table-warning' if p.maximo > p.minimo * 1.15 }} {{ 'fila-extra' if loop.index > 30 }}">
       <td><strong>{{ ref }}</strong></td>
       <td class="text-end fw-bold">{{ p.ultimo|pesos }}</td>
       <td class="small">{{ p.fecha_ultimo.strftime('%d/%m/%Y') }} · {{ p.cliente_ultimo or 'Sin cliente' }}</td>
@@ -29,5 +29,8 @@
     {% endfor %}
   </tbody>
 </table>
+{% if precios|length > 30 %}
+  <button type="button" class="btn btn-outline-secondary w-100 mt-2 ver-mas" data-ver-mas="#lista-precios">Ver {{ precios|length - 30 }} referencias más</button>
+  {% endif %}
 <p class="small text-muted">En amarillo: referencias donde el precio más alto supera en más de 15% al más bajo. Vale la pena revisar si es intencional.</p>
 {% endblock %}

@@ -17,7 +17,7 @@
 <div class="alert alert-info py-2">Quincena en curso: los valores se actualizan con cada venta registrada.</div>
 {% endif %}
 
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 kpis">
   <div class="col-md-4"><div class="card card-body border-start border-4 border-primary shadow-sm">
     <small class="text-muted">Comisiones calculadas</small>
     <h4 class="mb-0">{{ filas|sum(attribute='calculo.total')|pesos }}</h4>

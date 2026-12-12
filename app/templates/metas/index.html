@@ -109,11 +109,11 @@
       </table>
       <form method="post" action="{{ url_for('metas.agregar_tramo') }}" class="row g-2">
         <input type="hidden" name="mes" value="{{ mes }}">
-        <div class="col-3"><input name="cumplimiento_min" type="number" class="form-control form-control-sm" placeholder="Desde %" required></div>
-        <div class="col-2"><input name="tasa" class="form-control form-control-sm" placeholder="Tasa %"></div>
-        <div class="col-3"><input name="bono_fijo" class="form-control form-control-sm" placeholder="Bono fijo"></div>
-        <div class="col-3"><input name="descripcion" class="form-control form-control-sm" placeholder="Nota"></div>
-        <div class="col-1"><button class="btn btn-sm btn-primary w-100"><i class="bi bi-plus"></i></button></div>
+        <div class="col-6 col-md-3"><input name="cumplimiento_min" type="number" inputmode="numeric" class="form-control form-control-sm" placeholder="Desde %" required></div>
+        <div class="col-6 col-md-2"><input name="tasa" inputmode="decimal" class="form-control form-control-sm" placeholder="Tasa %"></div>
+        <div class="col-6 col-md-3"><input name="bono_fijo" inputmode="numeric" class="form-control form-control-sm" placeholder="Bono fijo"></div>
+        <div class="col-6 col-md-3"><input name="descripcion" class="form-control form-control-sm" placeholder="Nota"></div>
+        <div class="col-12 col-md-1"><button class="btn btn-sm btn-primary w-100" aria-label="Agregar tramo"><i class="bi bi-plus"></i><span class="d-md-none"> Agregar tramo</span></button></div>
       </form>
     </div>
   </div>
@@ -167,7 +167,7 @@
         {% for p in proveedores %}<option value="{{ p.id }}">Pagar deuda de {{ p.nombre }}</option>{% endfor %}
       </select>
     </div>
-    <div class="col-md-1"><button class="btn btn-sm btn-primary w-100"><i class="bi bi-plus"></i></button></div>
+    <div class="col-md-1"><button class="btn btn-sm btn-primary w-100" aria-label="Agregar objetivo"><i class="bi bi-plus"></i><span class="d-md-none"> Agregar objetivo</span></button></div>
   </form>
 </div>
 {% endblock %}

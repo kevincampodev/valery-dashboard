@@ -641,3 +641,149 @@ a.tarjeta-kpi:hover { color: inherit; }
   body { background: #fff; }
   .comprobante { border: none !important; box-shadow: none !important; }
 }
+
+/* =====================================================================
+   Celulares (iPhone 13: 390 px · iPhone 17 Pro Max: 440 px)
+   Todo lo de abajo solo aplica en pantallas angostas; en el computador
+   el panel queda exactamente igual.
+   ===================================================================== */
+
+/* La barra de arriba respeta la isla dinámica / el notch del iPhone */
+.barra-movil { padding-top: calc(.6rem + env(safe-area-inset-top)); }
+
+@media (max-width: 575.98px) {
+  /* --- Texto y espacios --- */
+  .contenido { padding-left: max(.85rem, env(safe-area-inset-left)); padding-right: max(.85rem, env(safe-area-inset-right)); }
+  .contenido h2 { font-size: 1.45rem; letter-spacing: -.02em; }
+  .contenido h4 { font-size: 1.15rem; }
+
+  /* iPhone hace zoom cuando un campo tiene letra de menos de 16 px: se evita */
+  input.form-control, select.form-select, textarea.form-control,
+  .form-control-sm, .form-select-sm { font-size: 16px; }
+
+  /* Botones: nunca se parten en dos renglones (no se deforman en óvalos) */
+  .btn { white-space: nowrap; }
+
+  /* --- Encabezado de cada página: título arriba, acciones debajo --- */
+  .contenido > .d-flex:first-of-type,
+  .encabezado-pagina { flex-wrap: wrap; row-gap: .75rem !important; }
+  .contenido > .d-flex:first-of-type > .ms-auto:not(.btn),
+  .contenido > .d-flex:first-of-type > div:last-child:not(:first-child),
+  .encabezado-acciones {
+    justify-content: stretch;
+    margin-left: 0 !important; width: 100%; display: flex; gap: .5rem; flex-wrap: wrap;
+  }
+  .contenido > .d-flex:first-of-type > .btn.ms-auto { margin-left: 0 !important; width: 100%; }
+  .contenido > .d-flex:first-of-type > .ms-auto:not(.btn) > *,
+  .contenido > .d-flex:first-of-type > div:last-child:not(:first-child) > *,
+  .encabezado-acciones > * { flex: 1 1 calc(50% - .25rem); min-width: 0; }
+  .contenido > .d-flex:first-of-type > .ms-auto .btn,
+  .contenido > .d-flex:first-of-type > div:last-child:not(:first-child) .btn,
+  .encabezado-acciones .btn { width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .contenido > .d-flex:first-of-type > h2 { flex: 1 1 0; min-width: 55%; margin-bottom: 0; }
+  .contenido > .d-flex:first-of-type > div:first-child:has(> h2) { flex: 1 1 100%; min-width: 0; flex-wrap: wrap; row-gap: .6rem; }
+  .contenido > .d-flex:first-of-type input[type="date"] { flex: 1 1 100%; width: 100% !important; margin-left: 0 !important; }
+  /* Campos dentro de la primera celda de una tarjeta (ej. referencia de la prenda) */
+  table.tabla-tarjetas > tbody > tr > td:first-child .form-control { max-width: 100%; }
+  .contenido > .d-flex:first-of-type h2 .bi { display: none; }
+  /* Flechas de mes/quincena: a los lados del título, del mismo tamaño */
+  .contenido > .d-flex:first-of-type > a.btn-sm { flex: 0 0 auto; width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+  /* Grupos de botones (escenarios, pestañas) ocupan todo el ancho en partes iguales */
+  .contenido form.d-flex:has(.btn-group) { flex-wrap: wrap; }
+  .segmentado a { padding: .38rem .62rem; }
+  .contenido .btn-group:not(.btn-group-sm) { display: flex; width: 100%; }
+  .contenido .btn-group:not(.btn-group-sm) > .btn { flex: 1 1 0; padding-left: .4rem; padding-right: .4rem; font-size: .84rem; }
+
+  /* Próximos pagos (Inicio): fecha | proveedor + valor | cuánto falta */
+  .agenda-fila { grid-template-columns: 44px 1fr auto; }
+  .agenda-info { grid-column: 2; grid-row: 1; }
+  .agenda-valor { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
+  .agenda-cuando { grid-column: 2 / span 2; grid-row: 2; justify-self: start; }
+
+  /* --- Cifras grandes de dos en dos --- */
+  .kpis { --bs-gutter-x: .65rem; --bs-gutter-y: .65rem; }
+  .kpis > [class*="col"] { flex: 0 0 50%; max-width: 50%; }
+  .kpis > [class*="col"]:last-child:nth-child(odd) { flex-basis: 100%; max-width: 100%; }
+  .kpis .card-body { padding: .85rem .9rem; }
+  .kpis h4, .kpis .kpi-valor { font-size: clamp(1.02rem, 4.6vw, 1.3rem); white-space: nowrap; margin: .2rem 0 .1rem; }
+  .kpis .kpi-titulo { font-size: .66rem; letter-spacing: .03em; }
+  .kpis small, .kpis .small { font-size: .74rem; line-height: 1.3; }
+  .kpis .sparkline { display: none; }
+  .kpis .cambio { font-size: .66rem; padding: .1rem .35rem; }
+  .kpis .d-flex.justify-content-between.align-items-start { flex-direction: column; gap: .3rem !important; }
+
+  /* --- Tablas convertidas en tarjetas (las marca movil.js) --- */
+  .table-responsive:has(> .tabla-tarjetas) { overflow: visible; }
+  table.tabla-tarjetas { border-collapse: separate; border-spacing: 0; background: transparent; margin-bottom: 0; }
+  table.tabla-tarjetas > thead { display: none; }
+  table.tabla-tarjetas > tbody, table.tabla-tarjetas > tfoot { display: block; }
+  table.tabla-tarjetas > tbody > tr, table.tabla-tarjetas > tfoot > tr {
+    display: block; background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px;
+    padding: .55rem .9rem; margin-bottom: .6rem; box-shadow: 0 1px 2px rgba(0,0,0,.03); position: relative;
+  }
+  table.tabla-tarjetas > tfoot > tr { background: var(--marca-suave); border-color: transparent; }
+  table.tabla-tarjetas > tbody > tr > td, table.tabla-tarjetas > tfoot > tr > td, table.tabla-tarjetas > tfoot > tr > th {
+    display: flex; justify-content: space-between; align-items: center; gap: .9rem;
+    padding: .28rem 0; border: 0; background: transparent !important; box-shadow: none !important;
+    text-align: right !important; white-space: normal; min-height: 0; overflow-wrap: anywhere;
+  }
+  table.tabla-tarjetas > tbody > tr > td::before, table.tabla-tarjetas > tfoot > tr > td::before {
+    content: attr(data-label); flex-shrink: 0; max-width: 48%; text-align: left;
+    color: var(--tinta-suave); font-size: .78rem; font-weight: 500;
+  }
+  table.tabla-tarjetas .celda-valor { min-width: 0; overflow-wrap: anywhere; }
+  table.tabla-tarjetas td[data-label=""]::before { content: none; }
+  table.tabla-tarjetas td[data-label=""] { justify-content: flex-end; }
+  table.tabla-tarjetas td:empty { display: none; }
+  /* La primera celda es el título de la tarjeta */
+  table.tabla-tarjetas > tbody > tr > td:first-child, table.tabla-tarjetas > tfoot > tr > td:first-child, table.tabla-tarjetas > tfoot > tr > th:first-child {
+    justify-content: flex-start; text-align: left !important; font-weight: 600; font-size: 1rem;
+    padding-bottom: .4rem; margin-bottom: .2rem; border-bottom: 1px solid var(--borde);
+  }
+  table.tabla-tarjetas > tbody > tr > td:first-child::before, table.tabla-tarjetas > tfoot > tr > td:first-child::before { content: none; }
+  table.tabla-tarjetas > tbody > tr > td:only-child { border-bottom: 0; margin: 0; padding-bottom: .28rem; font-weight: 400; }
+  /* Filas de color (vencido, alerta…) pintan toda la tarjeta */
+  table.tabla-tarjetas > tbody > tr.table-danger { background: #fdeceb; border-color: #f6c9c5; }
+  table.tabla-tarjetas > tbody > tr.table-warning { background: #fff7e0; border-color: #f2df9f; }
+  table.tabla-tarjetas > tbody > tr.table-success { background: #eaf7ef; border-color: #c4e8d1; }
+  table.tabla-tarjetas > tbody > tr.table-secondary, table.tabla-tarjetas > tbody > tr.table-light { background: var(--hover); }
+  /* Campos y botones dentro de una tarjeta */
+  table.tabla-tarjetas td .form-control, table.tabla-tarjetas td .form-select { max-width: 60%; }
+  table.tabla-tarjetas td .btn-group, table.tabla-tarjetas td form { margin-left: auto; }
+  table.tabla-tarjetas td .badge { white-space: nowrap; }
+
+  /* Filtros que se esconden detrás de un botón (Clientes, Mayoristas…) */
+  .filtros-plegables:not(.abiertos) .filtros-cuerpo { display: none; }
+  .boton-filtros { display: inline-flex; align-items: center; gap: .35rem; }
+
+  /* Gráficas: un poco más bajitas para no ocupar toda la pantalla */
+  .grafica-alta { height: 240px !important; }
+}
+@media (min-width: 576px) { .boton-filtros { display: none !important; } }
+
+/* Lista larga: lo que pasa de los primeros resultados queda oculto hasta "Ver más" */
+.fila-extra { display: none; }
+.mostrar-todo .fila-extra { display: revert; }
+
+
+/* Listas largas en celular: cada tarjeta en dos columnas, más bajitas */
+@media (max-width: 575.98px) {
+  table.tabla-tarjetas.tarjetas-compactas > tbody > tr {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: .9rem; padding: .6rem .85rem .5rem;
+  }
+  table.tabla-tarjetas.tarjetas-compactas > tbody > tr > td:first-child { grid-column: 1 / -1; }
+  table.tabla-tarjetas.tarjetas-compactas > tbody > tr > td:not(:first-child) {
+    flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; text-align: left !important; padding: .2rem 0;
+  }
+  table.tabla-tarjetas.tarjetas-compactas > tbody > tr > td:not(:first-child)::before { max-width: none; font-size: .7rem; }
+  table.tabla-tarjetas.tarjetas-compactas > tbody > tr > td:only-child { grid-column: 1 / -1; align-items: center; }
+  .filtros-plegables .col-md-2.d-flex { flex-wrap: nowrap; }
+}
+
+/* Va al final para ganarle a las reglas de tarjetas */
+@media (max-width: 575.98px) {
+  table.tabla-tarjetas > tbody > tr.fila-extra:not(.x) { display: none; }
+  table.tabla-tarjetas.mostrar-todo > tbody > tr.fila-extra { display: block; }
+  table.tabla-tarjetas.tarjetas-compactas.mostrar-todo > tbody > tr.fila-extra { display: grid; }
+}
