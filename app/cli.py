@@ -403,6 +403,27 @@ def reiniciar_2fa(usuario):
     click.secho(f"2FA reiniciado para '{encontrado.usuario}'. Deberá activarlo de nuevo al ingresar.", fg="green")
 
 
+@click.command("reiniciar-password")
+@click.argument("usuario")
+@with_appcontext
+def reiniciar_password(usuario):
+    """Le da una contraseña temporal nueva (por ejemplo, si la olvidó).
+
+    Las contraseñas se guardan cifradas, así que nadie puede ver la anterior: solo se reemplaza.
+    También quita el bloqueo por intentos fallidos y cierra sus sesiones abiertas.
+    """
+    encontrado = _buscar_usuario(usuario)
+    password = _password_temporal()
+    encontrado.fijar_password(password)
+    encontrado.debe_cambiar_password = True
+    encontrado.intentos_fallidos = 0
+    encontrado.bloqueado_hasta = None
+    db.session.commit()
+    click.secho(f"\nContraseña nueva para '{encontrado.usuario}' ({encontrado.nombre}).", fg="green")
+    click.echo(f"Contraseña temporal: {password}")
+    click.secho("Entrégasela en persona. Al ingresar deberá cambiarla.", fg="yellow")
+
+
 @click.command("desbloquear-usuario")
 @click.argument("usuario")
 @with_appcontext

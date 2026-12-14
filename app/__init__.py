@@ -106,9 +106,9 @@ def create_app(config_class=Config):
         return render_template("errores/403.html"), 403
 
     from .cli import (seed_demo, importar_ventas, importar_facturas, reclasificar_canal,
-                      crear_usuario, cambiar_cargo, cambiar_rol, reiniciar_2fa, desbloquear_usuario, desactivar_usuario)
+                      crear_usuario, cambiar_cargo, cambiar_rol, reiniciar_2fa, reiniciar_password, desbloquear_usuario, desactivar_usuario)
     for comando in (seed_demo, importar_ventas, importar_facturas, reclasificar_canal,
-                    crear_usuario, cambiar_cargo, cambiar_rol, reiniciar_2fa, desbloquear_usuario, desactivar_usuario):
+                    crear_usuario, cambiar_cargo, cambiar_rol, reiniciar_2fa, reiniciar_password, desbloquear_usuario, desactivar_usuario):
         app.cli.add_command(comando)
 
     # Filtros de plantilla
